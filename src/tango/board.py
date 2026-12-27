@@ -16,7 +16,7 @@ b,m,b,b,b,b
 """
 
 MOVE_BLOCK_TREY="Block the trey"
-MOVE_END_SYMBOL="End symbol"
+MOVE_END_SYMBOL="Bookend"
 MOVE_SPLIT_TREY="Split the trey"
 MOVE_EQUALS="Set equal symbols"
 MOVE_INEQUALS="Set unequal symbols"

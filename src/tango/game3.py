@@ -43,35 +43,29 @@ board.draw(game, output=f"{IMG_PATH}/6.png", checkmarks=[  [1,5], [1,6]] , move_
 game=board.apply_moves(game, [ ["s", 2, 5],  ["s", 3, 5] ])
 board.draw(game, output=f"{IMG_PATH}/7.png", checkmarks=[  [2,5], [3,5]] , move_name=board.MOVE_BALANCE)
 
-gamex=board.apply_moves(game, [ ["s", 3, 2]])
-board.draw(gamex, output=f"{IMG_PATH}/8a.png", checkmarks=[ [3, 2]] , move_name="Assume")
-
-gamex=board.apply_moves(gamex, [ ["s", 3, 3], ["m", 3, 4]])
-board.draw(gamex, output=f"{IMG_PATH}/8a_x.png", errors=[ [3, 2]] , move_name=f"Assume - too many suns")
-
 game=board.apply_moves(game, [ ["m", 3, 2]])
-board.draw(game, output=f"{IMG_PATH}/8inf.png", checkmarks=[ [3,2]] , move_name=f"reductio")
+board.draw(game, output=f"{IMG_PATH}/8a.png", checkmarks=[ [3, 2]] , move_name="Assume")
 
 game=board.apply_moves(game, [ ["s", 2, 2], ["m", 2, 3]])
-board.draw(game, output=f"{IMG_PATH}/9.png", checkmarks=[ [2, 2], [2, 3]] , move_name=board.MOVE_INEQUALS)
+board.draw(game, output=f"{IMG_PATH}/9.png", checkmarks=[ [2, 2], [2, 3]] , move_name=f"From assumption - {board.MOVE_INEQUALS}")
 
 game=board.apply_moves(game, [ ["s", 3, 3]])
-board.draw(game, output=f"{IMG_PATH}/10.png", checkmarks=[ [3, 3]] , move_name=board.MOVE_BLOCK_TREY)
+board.draw(game, output=f"{IMG_PATH}/10.png", checkmarks=[ [3, 3]] , move_name="From assumption - {board.MOVE_BLOCK_TREY")
 
 game=board.apply_moves(game, [ ["m", 3, 4], ["m", 4, 3]])
-board.draw(game, output=f"{IMG_PATH}/11.png", checkmarks=[ [3, 4], [4, 3]] , move_name=board.MOVE_INEQUALS)
+board.draw(game, output=f"{IMG_PATH}/11.png", checkmarks=[ [3, 4], [4, 3]] , move_name=f"From assumption - {board.MOVE_INEQUALS}")
 
 game=board.apply_moves(game, [ ["s", 5, 3], ["s", 6, 3], ["m", 3, 6], ["m", 6, 1]])
-board.draw(game, output=f"{IMG_PATH}/12.png", checkmarks=[ [5, 3], [6, 3], [3, 6], [6, 1]] , move_name=board.MOVE_BALANCE)
+board.draw(game, output=f"{IMG_PATH}/12.png", checkmarks=[ [5, 3], [6, 3], [3, 6], [6, 1]] , move_name=f"From assumption - {board.MOVE_BALANCE}")
 
 game=board.apply_moves(game, [ ["m", 5, 2]])
-board.draw(game, output=f"{IMG_PATH}/13.png", checkmarks=[ [5, 2]] , move_name=board.MOVE_BALANCE)
+board.draw(game, output=f"{IMG_PATH}/13.png", checkmarks=[ [5, 2]] , move_name=f"From assumption - {board.MOVE_BALANCE}")
 
 game=board.apply_moves(game, [ ["s", 2, 6], ["s", 4, 2]])
-board.draw(game, output=f"{IMG_PATH}/14.png", checkmarks=[ [2, 6], [4, 2]] , move_name=board.MOVE_SPLIT_TREY)
+board.draw(game, output=f"{IMG_PATH}/14.png", checkmarks=[ [2, 6], [4, 2]] , move_name=f"From assumption - {board.MOVE_SPLIT_TREY}")
 
 game=board.apply_moves(game, [ ["m", 2, 4], ["m", 4, 6], ["m", 6, 2]])
-board.draw(game, output=f"{IMG_PATH}/15.png", checkmarks=[ [2, 4], [4, 6], [6, 2]] , move_name=board.MOVE_BALANCE)
+board.draw(game, output=f"{IMG_PATH}/15.png", checkmarks=[ [2, 4], [4, 6], [6, 2]] , move_name=f"From assumption - {board.MOVE_BALANCE}")
 
 game=board.apply_moves(game, [ ["s", 6, 4], ["s", 6, 6]])
-board.draw(game, output=f"{IMG_PATH}/16.png", checkmarks=[ [6, 4], [6, 6] ] , move_name=board.MOVE_BALANCE)
+board.draw(game, output=f"{IMG_PATH}/16.png", checkmarks=[ [6, 4], [6, 6] ] , move_name=f"From assumption - {board.MOVE_BALANCE}")

@@ -26,7 +26,7 @@ game=board.apply_moves(game, [ ["m", 4, 6]])
 board.draw(game, output=f"{IMG_PATH}/3.png", checkmarks=[ [4, 6] ], move_name=board.MOVE_END_SYMBOL )
 
 gamex=board.apply_moves(game, [ ["m", 4, 4], ["m", 4, 5], ["s", 4, 6]])
-board.draw(gamex, output=f"{IMG_PATH}/3x.png", errors=[ [4, 6] ], move_name="End symbol results in trey" )
+board.draw(gamex, output=f"{IMG_PATH}/3x.png", errors=[ [4, 6] ], move_name=f"{board.MOVE_END_SYMBOL} results in trey" )
 
 game=board.apply_moves(game, [ ["s", 5, 6]])
 board.draw(game, output=f"{IMG_PATH}/4.png", checkmarks=[ [5, 6] ],  move_name=board.MOVE_SPLIT_TREY)
