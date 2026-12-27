@@ -211,6 +211,16 @@ def draw(game, checkmarks=None, errors=None, output='queens.png', move_name=None
             y1 = gy + r * cs
             gd.rectangle([x1, y1, x1 + cs, y1 + cs], fill=clr + (255,))
 
+    lbl_font = _font(int(32 * S))
+    lbl_off = int(8 * S)
+    for r in range(size):
+        for c in range(size):
+            clr = _get_color(colors[r][c])
+            lbl_clr = _darken(clr, 0.65)
+            x = gx + c * cs + lbl_off
+            y = gy + r * cs + lbl_off
+            gd.text((x, y), colors[r][c], fill=lbl_clr + (255,), anchor='lt', font=lbl_font)
+
     lw = max(2, int(3 * S))
     for r in range(size):
         for c in range(size):
