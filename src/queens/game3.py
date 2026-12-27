@@ -35,7 +35,7 @@ board.draw(game, output=f"{IMG_PATH}/4.png", checkmarks=[[9, 10]], move_name=boa
 moves= [[ 2, 1], [2, 2], [2, 3], 
     [ 3, 1], [ 3, 2], [3, 3], [3, 4], [3, 7]]
 game=board.apply_moves(game, board.cross_moves(moves))
-board.draw(game, output=f"{IMG_PATH}/5.png", checkmarks=moves , move_name=board.MOVE_NCOLOR_ONLY_SEGMENT)
+board.draw(game, output=f"{IMG_PATH}/5.png", checkmarks=moves , move_name=board.MOVE_NCOLOR_OWNS_SEGMENT)
 
 moves= [[3, 6]]
 game=board.apply_moves(game, board.cross_moves(moves))
@@ -55,7 +55,7 @@ board.draw(game, output=f"{IMG_PATH}/9.png", checkmarks=moves , move_name=board.
 
 moves= [[10, 2]]
 game=board.apply_moves(game, board.cross_moves(moves))
-board.draw(game, output=f"{IMG_PATH}/10.png", checkmarks=moves , move_name=board.MOVE_COLOR_OWNS_SEGMENT)
+board.draw(game, output=f"{IMG_PATH}/10.png", checkmarks=moves , move_name=board.MOVE_COLOR_ONLY_SEGMENT)
 
 # are there stock moves? - maybe, my eyes getting lost though
 
@@ -64,18 +64,18 @@ gamea1=board.apply_moves(game, ftmoves)
 board.draw(gamea1, output=f"{IMG_PATH}/11_a.png", checkmarks=[[2, 6]], move_name=f"Assume - {board.MOVE_PLACE_AND_FOLLOW}")
 
 ftmoves=board.follow_through(gamea1, 7, 7)
-gamea1=board.apply_moves(game, ftmoves)
+gamea1=board.apply_moves(gamea1, ftmoves)
 board.draw(gamea1, output=f"{IMG_PATH}/12_a.png", checkmarks=[[7, 7]], move_name=f"Within the assumption -  {board.MOVE_PLACE_AND_FOLLOW}")
 
 ftmoves=board.follow_through(gamea1, 8, 3)
-gamea1=board.apply_moves(game, ftmoves)
+gamea1=board.apply_moves(gamea1, ftmoves)
 board.draw(gamea1, output=f"{IMG_PATH}/13_a.png", checkmarks=[[8, 3]], move_name=f"Within the assumption -  {board.MOVE_PLACE_AND_FOLLOW}")
 
 ftmoves=board.follow_through(gamea1, 10, 4)
 gamea1=board.apply_moves(gamea1, ftmoves)
-board.draw(game, output=f"{IMG_PATH}/14_a.png", checkmarks=[[10, 4]], move_name=f"Within the assumption -  {board.MOVE_PLACE_AND_FOLLOW}")
+board.draw(gamea1, output=f"{IMG_PATH}/14_a.png", checkmarks=[[10, 4]], move_name=f"Within the assumption -  {board.MOVE_PLACE_AND_FOLLOW}")
 
-gamex=board.apply_moves(game, [["q", 4, 1], ["q", 5, 2]])
+gamex=board.apply_moves(gamea1, [["q", 4, 1], ["q", 5, 2]])
 board.draw(gamex, output=f"{IMG_PATH}/15_x.png", errors=[[4, 1], [5, 2]], move_name="Error - we cannot avoid adj queens")
 
 # reductio
